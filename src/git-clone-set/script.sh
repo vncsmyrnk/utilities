@@ -24,6 +24,10 @@ EOF
 }
 
 read_repo_entries() {
+  if [[ -z "$*" ]] && [[ ! -f "$CONFIG_FILE_PATH" ]]; then
+    echo "no FILE was found." >&2
+    return 1
+  fi
   awk 'match($0, /^git@([a-zA-Z0-9.-]+):([a-zA-Z0-9\-]+\/[a-zA-Z0-9\-]+)(#[a-zA-Z0-9\-]+)?(@[a-zA-Z0-9/~-]+)?$/, m) {
     sub(/^#/, "", m[3])
     sub(/^@/, "", m[4])
@@ -61,6 +65,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+entries=$(read_repo_entries "$@")
 while IFS='|' read -r domain repo branch target; do
   repo_name="$(cut -d'/' -f2 <<<"$repo")"
   if [[ -z "$target" ]]; then
@@ -94,5 +99,4 @@ while IFS='|' read -r domain repo branch target; do
       git -C "$target" remote add origin "git@$domain:$user_origin/$repo_name"
     )
   fi
-
-done < <(read_repo_entries "$@")
+done <<<"$entries"
