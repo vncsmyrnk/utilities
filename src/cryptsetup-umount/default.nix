@@ -31,11 +31,11 @@ stdenvNoCC.mkDerivation {
       --set PATH ${
         lib.makeBinPath [
           pkgs.cryptsetup
-          pkgs.umount
           pkgs.coreutils
           pkgs.jq
           pkgs.psmisc
           pkgs.util-linux
+          pkgs.sudo
         ]
       }
     cp ${./completions.zsh} ./cryptsetup-umount

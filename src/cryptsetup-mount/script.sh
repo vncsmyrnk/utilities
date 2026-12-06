@@ -16,14 +16,14 @@ else
 fi
 
 target_name="$UTILITIES_CRYPTSETUP_PREFIX$1"
-if ! cryptsetup open "$src" "$target_name"; then
+if ! sudo cryptsetup open "$src" "$target_name"; then
   exit 1
 fi
 
 mkdir -p "$target"
 mapper="$MAPPER_PATH/$target_name"
 
-if ! mount "$mapper" "$target"; then
-  cryptsetup close "$target_name"
+if ! sudo mount "$mapper" "$target"; then
+  sudo cryptsetup close "$target_name"
   exit 1
 fi

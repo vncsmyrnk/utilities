@@ -39,6 +39,7 @@ stdenvNoCC.mkDerivation {
           pkgs.jq
           pkgs.coreutils
           pkgs.gettext
+          pkgs.sudo
         ]
       }
     cp ./completions.zsh ./cryptsetup-mount

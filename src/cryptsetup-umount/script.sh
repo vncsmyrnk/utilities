@@ -31,13 +31,13 @@ if fuser -s -m "$mountpoint"; then
   fuser -s -m "$mountpoint" -k
 fi
 
-if ! umount "$mountpoint"; then
+if ! sudo umount "$mountpoint"; then
   echo "failed to umount." >&2
   exit 1
 fi
 
 target_name="$UTILITIES_CRYPTSETUP_PREFIX$1"
-if ! cryptsetup close "$target_name"; then
+if ! sudo cryptsetup close "$target_name"; then
   echo "failed close device." >&2
   exit 1
 fi

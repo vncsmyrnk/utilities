@@ -14,6 +14,11 @@ setup() {
   echo -e '#!/bin/sh\necho "/tmp/my-mount"' >"$MOCK_BIN_DIR/jq"
   echo -e '#!/bin/sh\ncat' >"$MOCK_BIN_DIR/envsubst"
 
+  cat <<'EOF' >"$MOCK_BIN_DIR/sudo"
+#!/bin/sh
+exec "$@"
+EOF
+
   cat <<'EOF' >"$MOCK_BIN_DIR/cryptsetup"
 #!/bin/sh
 echo "$@" >> "$BATS_TEST_TMPDIR/cryptsetup_args.log"
