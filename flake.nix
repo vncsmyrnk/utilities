@@ -16,7 +16,7 @@
         inherit system;
         overlays = [
           (final: prev: {
-            sudo = final.callPackage ./src/sudo { };
+            sudo = final.callPackage ./lib/sudo { };
 
             cryptsetup = final.sudo prev.cryptsetup;
             mount = final.sudo prev.mount;
