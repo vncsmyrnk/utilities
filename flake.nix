@@ -64,20 +64,20 @@
       };
 
       retry = pkgs.callPackage ./src/retry { };
-      sopsExecEnv = pkgs.callPackage ./src/sops-exec-env { };
-      sopsEdit = pkgs.callPackage ./src/sops-edit { };
-      tmuxJobRun = pkgs.callPackage ./src/tmux-job-run { };
-      tmuxJobList = pkgs.callPackage ./src/tmux-job-list { };
-      tmuxJobKill = pkgs.callPackage ./src/tmux-job-kill { };
-      tmuxJobKillAll = pkgs.callPackage ./src/tmux-job-kill-all { };
-      tmuxSplitPane = pkgs.callPackage ./src/tmux-split-pane { };
-      oathtoolTotpGenerate = pkgs.callPackage ./src/oathtool-totp-generate { };
-      oathtoolTotpList = pkgs.callPackage ./src/oathtool-totp-list { };
-      oathtoolTotpAdd = pkgs.callPackage ./src/oathtool-totp-add { };
-      cryptsetupMount = pkgs.callPackage ./src/cryptsetup-mount { };
-      cryptsetupUmount = pkgs.callPackage ./src/cryptsetup-umount { };
-      cryptsetupStow = pkgs.callPackage ./src/cryptsetup-stow { };
-      cryptsetupList = pkgs.callPackage ./src/cryptsetup-list { };
+      sopsExecEnv = pkgs.callPackage ./src/sops/exec-env { };
+      sopsEdit = pkgs.callPackage ./src/sops/edit { };
+      tmuxJobRun = pkgs.callPackage ./src/tmux/job/run { };
+      tmuxJobList = pkgs.callPackage ./src/tmux/job/list { };
+      tmuxJobKill = pkgs.callPackage ./src/tmux/job/kill { };
+      tmuxJobKillAll = pkgs.callPackage ./src/tmux/job/kill-all { };
+      tmuxSplitPane = pkgs.callPackage ./src/tmux/split-pane { };
+      oathtoolTotpGenerate = pkgs.callPackage ./src/oathtool/totp-generate { };
+      oathtoolTotpList = pkgs.callPackage ./src/oathtool/totp-list { };
+      oathtoolTotpAdd = pkgs.callPackage ./src/oathtool/totp-add { };
+      cryptsetupMount = pkgs.callPackage ./src/cryptsetup/mount { };
+      cryptsetupUmount = pkgs.callPackage ./src/cryptsetup/umount { };
+      cryptsetupStow = pkgs.callPackage ./src/cryptsetup/stow { };
+      cryptsetupList = pkgs.callPackage ./src/cryptsetup/list { };
       gnomeExtensionsReload = pkgs.callPackage ./src/gnome-extensions-reload { };
       gitCloneSet = pkgs.callPackage ./src/git-clone-set { };
       gpgKeyBackup = pkgs.callPackage ./src/gpg-key-backup {
