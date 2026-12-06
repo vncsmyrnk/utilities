@@ -78,6 +78,7 @@
       cryptsetupUmount = pkgs.callPackage ./src/cryptsetup/umount { };
       cryptsetupStow = pkgs.callPackage ./src/cryptsetup/stow { };
       cryptsetupList = pkgs.callPackage ./src/cryptsetup/list { };
+      cryptsetupCreate = pkgs.callPackage ./src/cryptsetup/create { };
       gnomeExtensionsReload = pkgs.callPackage ./src/gnome-extensions-reload { };
       gitCloneSet = pkgs.callPackage ./src/git-clone-set { };
       gpgKeyBackup = pkgs.callPackage ./src/gpg-key-backup {
@@ -121,6 +122,7 @@
           cryptsetupUmount
           cryptsetupStow
           cryptsetupList
+          cryptsetupCreate
           gnomeExtensionsReload
           gitCloneSet
           gpgKeyBackup
