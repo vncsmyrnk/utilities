@@ -81,6 +81,7 @@
       cryptsetupCreate = pkgs.callPackage ./src/cryptsetup/create { };
       gnomeExtensionsReload = pkgs.callPackage ./src/gnome-extensions-reload { };
       gitCloneSet = pkgs.callPackage ./src/git-clone-set { };
+      jwtDecodePayload = pkgs.callPackage ./src/jwt-decode-payload { };
       gpgKeyBackup = pkgs.callPackage ./src/gpg-key-backup {
         rbackup = rbackup.packages.${system}.default;
       };
@@ -125,6 +126,7 @@
           cryptsetupCreate
           gnomeExtensionsReload
           gitCloneSet
+          jwtDecodePayload
           gpgKeyBackup
         ];
       };
